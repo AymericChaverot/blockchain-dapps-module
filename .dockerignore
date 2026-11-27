@@ -1,0 +1,14 @@
+# Never send secrets to the build context.
+.env
+.env.*
+!.env.example
+
+**/node_modules
+**/dist
+.git
+coverage
+packages/contracts
+demo
+*.log
+.vscode
+.idea

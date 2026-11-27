@@ -1,0 +1,18 @@
+# Builds and serves the web app (see Dockerfile).
+#   docker compose up --build      -> http://localhost:8080
+# Public VITE_* values are read from the root .env when present (compose only
+# interpolates the variables named below; the private keys are never used).
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_NETWORK: baseSepolia
+        VITE_APP_MODE: ${VITE_APP_MODE:-demo}
+        VITE_BASE_SEPOLIA_RPC_URL: ${VITE_BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org}
+        VITE_ISSUER_REGISTRY_ADDRESS: ${VITE_ISSUER_REGISTRY_ADDRESS:-}
+        VITE_SITE_CREDENTIAL_MANAGER_ADDRESS: ${VITE_SITE_CREDENTIAL_MANAGER_ADDRESS:-}
+    image: sitepass-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped

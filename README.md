@@ -143,6 +143,20 @@ Everything is driven by the root `.env`. See [`.env.example`](./.env.example) fo
 Deployment addresses are written to `packages/contracts/deployments/<network>.json` and
 `apps/web/src/config/deployments.json` (keyed by chain id). Commit them so others can reuse the deployment.
 
+### Web app in Docker
+
+`Dockerfile` (repo root) builds the static app and serves it with nginx on port 80, with SPA fallback and a
+`/healthz` endpoint. Run `pnpm deploy:base-sepolia` first: the addresses in `apps/web/src/config/deployments.json`
+are baked into the bundle at build time.
+
+```bash
+docker compose up --build                       # http://localhost:8080 (public VITE_* read from .env)
+docker build -t sitepass-web . && docker run -p 8080:80 sitepass-web
+docker build --build-arg VITE_APP_MODE=production --build-arg VITE_BASE_SEPOLIA_RPC_URL=<rpc> -t sitepass-web .
+```
+
+`.env` is excluded from the build context, so no private key ever reaches the image.
+
 **No hand-over.** The `IssuerRegistry` constructor creates and admits the founding organizations (one
 `Organization` multisig contract each, with its admins and trainers). The deployer is never an admin, so there is
 nothing to transfer: from the first block, only the organizations can change who may issue. The deploy script
