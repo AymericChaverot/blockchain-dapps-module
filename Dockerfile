@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # =============================================================================
 # SitePass web app: static Vite build served by nginx.
 #
@@ -19,8 +18,7 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/
 COPY packages/shared/package.json packages/shared/
-RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile --filter "@sitepass/web..."
+RUN pnpm install --frozen-lockfile --filter "@sitepass/web..."
 
 COPY packages/shared packages/shared
 COPY apps/web apps/web
