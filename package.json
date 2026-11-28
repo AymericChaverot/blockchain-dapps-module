@@ -33,7 +33,8 @@
     "web:preview": "pnpm --filter @sitepass/web preview",
     "typecheck": "pnpm -r typecheck",
     "env:init": "pnpm --filter @sitepass/contracts env:init",
-    "env:keys": "pnpm --filter @sitepass/contracts env:init --generate-keys"
+    "env:keys": "pnpm --filter @sitepass/contracts env:init --generate-keys",
+    "wallets:sheet": "node packages/contracts/scripts/wallets-sheet.ts"
   },
   "devDependencies": {
     "concurrently": "9.2.1",

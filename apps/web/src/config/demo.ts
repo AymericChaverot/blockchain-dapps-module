@@ -4,9 +4,10 @@ import { type Address, type Hex, getAddress, isAddressEqual } from "viem";
 import { chain } from "./network";
 
 /**
- * Demo fixtures written by the seed script (`pnpm deploy:*` / `pnpm seed:*`)
- * into `demo-seed.json`, keyed by chain id. The file is optional and loaded
- * lazily, so a production build never downloads it.
+ * Demo fixtures written by the seed script (`pnpm deploy:*` / `pnpm seed:*`),
+ * keyed by chain id: `demo-seed.json` for the local chain (git-ignored) and
+ * `demo-seed.<network>.json` for public testnets (committed). The files are
+ * optional and loaded lazily, so a production build never downloads them.
  */
 export interface DemoSeedCredential {
   key: string;
@@ -55,14 +56,15 @@ export interface DemoSeed {
   credentials: DemoSeedCredential[];
 }
 
-const loaders = import.meta.glob<Record<string, DemoSeed>>("./demo-seed.json", { import: "default" });
+const loaders = import.meta.glob<Record<string, DemoSeed>>("./demo-seed*.json", { import: "default" });
 
 async function loadDemoSeed(): Promise<DemoSeed | null> {
-  const loader = loaders["./demo-seed.json"];
-  if (!loader) return null;
-  const seed = (await loader())[String(chain.id)];
-  // Seeds written before the federation model have no organizations: ignore them.
-  return seed?.organizations ? seed : null;
+  for (const loader of Object.values(loaders)) {
+    const seed = (await loader())[String(chain.id)];
+    // Seeds written before the federation model have no organizations: ignore them.
+    if (seed?.organizations) return seed;
+  }
+  return null;
 }
 
 export function useDemoSeed(enabled = true) {

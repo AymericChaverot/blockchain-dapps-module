@@ -42,5 +42,49 @@
       }
     ],
     "deployedAt": "2026-11-10T14:13:44.034Z"
+  },
+  "84532": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "issuerRegistry": "0x43414ca602FFE7115091A939d74D7AeE47BD6Be5",
+    "siteCredentialManager": "0xc623032a292C5EF565A3Ab1f8E836E5f34A41383",
+    "deploymentBlock": 64361084,
+    "deployer": "0x70327c4261694cfC84C629853eCf25ECEdbb1FCb",
+    "governance": {
+      "proposalLifetime": 604800,
+      "timelockDelay": 120,
+      "initialQuorumBps": 5000
+    },
+    "foundingOrganizations": [
+      {
+        "key": "a",
+        "address": "0x296d2C95998686b63B5Bc23E35d2126763a3F85B",
+        "name": "Issuer A",
+        "domain": "issuer-a.example",
+        "admins": [
+          "0x85f6f5c901708c388972b03ae0017BDe82a1AB98",
+          "0xDbE758eDd75085d6AA77BEEB3443E651EdB93E1f"
+        ],
+        "threshold": 2,
+        "members": [
+          "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+          "0x2740419cd10F05EEad33D4cEF8b4d9c27b81a32d"
+        ]
+      },
+      {
+        "key": "b",
+        "address": "0x390341bb024124Ac83f98E9792805662ddeC3033",
+        "name": "Issuer B",
+        "domain": "issuer-b.example",
+        "admins": [
+          "0x8819917ac5Cb2d4A6C566fe678E7bacAc51Aedd7"
+        ],
+        "threshold": 1,
+        "members": [
+          "0x2C39B1fd9eE7ce53176d95f0b295e78b1Da6f9e1"
+        ]
+      }
+    ],
+    "deployedAt": "2026-11-27T15:41:30.434Z"
   }
 }

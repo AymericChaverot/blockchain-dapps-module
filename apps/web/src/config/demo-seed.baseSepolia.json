@@ -1,0 +1,111 @@
+{
+  "84532": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "seededAt": "2026-11-27T15:41:42.653Z",
+    "actors": {
+      "deployer": "0x70327c4261694cfC84C629853eCf25ECEdbb1FCb",
+      "issuerA": "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+      "issuerA2": "0x2740419cd10F05EEad33D4cEF8b4d9c27b81a32d",
+      "issuerB": "0x2C39B1fd9eE7ce53176d95f0b295e78b1Da6f9e1",
+      "adminA1": "0x85f6f5c901708c388972b03ae0017BDe82a1AB98",
+      "adminA2": "0xDbE758eDd75085d6AA77BEEB3443E651EdB93E1f",
+      "adminB": "0x8819917ac5Cb2d4A6C566fe678E7bacAc51Aedd7",
+      "adminC": "0x8c178bec737Ea0F2961615Ca0fdE570461E5731F",
+      "holder": "0x1E21C7C3Db8133aeC14dBCE5299dE54794318028",
+      "attacker": "0x9f06084F772fB048797a7AeFf2cB3c303D54577A"
+    },
+    "organizations": [
+      {
+        "key": "a",
+        "address": "0x296d2C95998686b63B5Bc23E35d2126763a3F85B",
+        "name": "Issuer A",
+        "domain": "issuer-a.example",
+        "admins": [
+          "0x85f6f5c901708c388972b03ae0017BDe82a1AB98",
+          "0xDbE758eDd75085d6AA77BEEB3443E651EdB93E1f"
+        ],
+        "threshold": 2,
+        "members": [
+          "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+          "0x2740419cd10F05EEad33D4cEF8b4d9c27b81a32d"
+        ]
+      },
+      {
+        "key": "b",
+        "address": "0x390341bb024124Ac83f98E9792805662ddeC3033",
+        "name": "Issuer B",
+        "domain": "issuer-b.example",
+        "admins": [
+          "0x8819917ac5Cb2d4A6C566fe678E7bacAc51Aedd7"
+        ],
+        "threshold": 1,
+        "members": [
+          "0x2C39B1fd9eE7ce53176d95f0b295e78b1Da6f9e1"
+        ]
+      }
+    ],
+    "credentials": [
+      {
+        "key": "valid-nuclear",
+        "scenario": "VALID - radiation protection PR1-CC, shown to the verifier",
+        "id": "0x6889f344e61da69c16704f44f485636e98a97317eae1ef6d3889b23289449d1e",
+        "issuer": "0x296d2C95998686b63B5Bc23E35d2126763a3F85B",
+        "signer": "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+        "holder": "0x1E21C7C3Db8133aeC14dBCE5299dE54794318028",
+        "clearanceCode": "NUC-PR1-CC",
+        "documentHash": "0xbd26e44f40562881af3d1e659fcd35a5856b4a0e6229736d1fa3f705c7a81263",
+        "expiresAt": 1890402095,
+        "document": {
+          "fileName": "1-valid-nuclear-sitepass-test-worker-nuc-pr1-cc.json",
+          "content": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/credentials/v2\"\n  ],\n  \"type\": [\n    \"VerifiableCredential\",\n    \"SitePassSafetyCredential\"\n  ],\n  \"schemaVersion\": \"sitepass.credential.v1\",\n  \"issuer\": {\n    \"id\": \"did:pkh:eip155:84532:0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"address\": \"0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"name\": \"Issuer A\",\n    \"domain\": \"issuer-a.example\",\n    \"signer\": \"0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40\"\n  },\n  \"validFrom\": \"2026-11-27T15:41:35.000Z\",\n  \"validUntil\": \"2029-11-26T15:41:35.000Z\",\n  \"credentialSubject\": {\n    \"id\": \"did:pkh:eip155:84532:0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"address\": \"0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"firstName\": \"Worker\",\n    \"lastName\": \"Test\",\n    \"birthDate\": \"1990-01-01\",\n    \"employer\": \"Demo Construction\",\n    \"clearance\": {\n      \"code\": \"NUC-PR1-CC\",\n      \"label\": \"Radiation Protection - Level 1 (PR1-CC)\",\n      \"category\": \"nuclear\"\n    },\n    \"training\": {\n      \"sessionReference\": \"SEED-2026-001\",\n      \"location\": \"Flamanville training center (demo)\",\n      \"completedOn\": \"2026-11-27\",\n      \"result\": \"Passed\"\n    }\n  },\n  \"anchor\": {\n    \"chainId\": 84532,\n    \"contract\": \"0xc623032a292C5EF565A3Ab1f8E836E5f34A41383\"\n  },\n  \"salt\": \"0xcced14253a96a11b377d32ff27506cbcbbc4cf09b84268115c605403aada1494\"\n}\n"
+        }
+      },
+      {
+        "key": "to-revoke-live",
+        "scenario": "VALID - to be revoked live (by a colleague of the signer) during the demo",
+        "id": "0x0cd52a050b7ae684a0bbbe6da154e0ba9a0c9084317c093d0041250363cd5300",
+        "issuer": "0x296d2C95998686b63B5Bc23E35d2126763a3F85B",
+        "signer": "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+        "holder": "0x1E21C7C3Db8133aeC14dBCE5299dE54794318028",
+        "clearanceCode": "ELEC-B2V",
+        "documentHash": "0x73153816f779c33a2665879199b0b390bac3f27b689424d8eba2505c8411859a",
+        "expiresAt": 1890402096,
+        "document": {
+          "fileName": "2-to-revoke-live-sitepass-test-worker-elec-b2v.json",
+          "content": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/credentials/v2\"\n  ],\n  \"type\": [\n    \"VerifiableCredential\",\n    \"SitePassSafetyCredential\"\n  ],\n  \"schemaVersion\": \"sitepass.credential.v1\",\n  \"issuer\": {\n    \"id\": \"did:pkh:eip155:84532:0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"address\": \"0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"name\": \"Issuer A\",\n    \"domain\": \"issuer-a.example\",\n    \"signer\": \"0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40\"\n  },\n  \"validFrom\": \"2026-11-27T15:41:36.000Z\",\n  \"validUntil\": \"2029-11-26T15:41:36.000Z\",\n  \"credentialSubject\": {\n    \"id\": \"did:pkh:eip155:84532:0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"address\": \"0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"firstName\": \"Worker\",\n    \"lastName\": \"Test\",\n    \"birthDate\": \"1990-01-01\",\n    \"employer\": \"Demo Construction\",\n    \"clearance\": {\n      \"code\": \"ELEC-B2V\",\n      \"label\": \"Electrical Clearance B2V\",\n      \"category\": \"electrical\"\n    },\n    \"training\": {\n      \"sessionReference\": \"SEED-2026-002\",\n      \"location\": \"Flamanville training center (demo)\",\n      \"completedOn\": \"2026-11-27\",\n      \"result\": \"Passed\"\n    }\n  },\n  \"anchor\": {\n    \"chainId\": 84532,\n    \"contract\": \"0xc623032a292C5EF565A3Ab1f8E836E5f34A41383\"\n  },\n  \"salt\": \"0x6a50d64a3a69a30bacecc7f1d4d8f59ecbb5b428098e53df877e45c79576dbc6\"\n}\n"
+        }
+      },
+      {
+        "key": "short-expiry",
+        "scenario": "EXPIRES 5 minutes after seeding",
+        "id": "0x929e9d553afdc7144f7b3257ec829ff87c9784f52bf28422d54ee92733015e94",
+        "issuer": "0x296d2C95998686b63B5Bc23E35d2126763a3F85B",
+        "signer": "0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40",
+        "holder": "0x1E21C7C3Db8133aeC14dBCE5299dE54794318028",
+        "clearanceCode": "BTP-WORK-AT-HEIGHT",
+        "documentHash": "0xd320cda9824291b7f92e182f0e43817bc021a36d026ed240ca552f838380ff41",
+        "expiresAt": 1795794399,
+        "document": {
+          "fileName": "3-short-expiry-sitepass-test-worker-btp-work-at-height.json",
+          "content": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/credentials/v2\"\n  ],\n  \"type\": [\n    \"VerifiableCredential\",\n    \"SitePassSafetyCredential\"\n  ],\n  \"schemaVersion\": \"sitepass.credential.v1\",\n  \"issuer\": {\n    \"id\": \"did:pkh:eip155:84532:0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"address\": \"0x296d2C95998686b63B5Bc23E35d2126763a3F85B\",\n    \"name\": \"Issuer A\",\n    \"domain\": \"issuer-a.example\",\n    \"signer\": \"0x2Ed00B44cB1F13824f3CfFF4b588cf4F63F26d40\"\n  },\n  \"validFrom\": \"2026-11-27T15:41:38.000Z\",\n  \"validUntil\": \"2026-11-27T15:46:39.575Z\",\n  \"credentialSubject\": {\n    \"id\": \"did:pkh:eip155:84532:0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"address\": \"0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"firstName\": \"Worker\",\n    \"lastName\": \"Test\",\n    \"birthDate\": \"1990-01-01\",\n    \"employer\": \"Demo Construction\",\n    \"clearance\": {\n      \"code\": \"BTP-WORK-AT-HEIGHT\",\n      \"label\": \"Work at Height & Harness\",\n      \"category\": \"construction\"\n    },\n    \"training\": {\n      \"sessionReference\": \"SEED-2026-003\",\n      \"location\": \"Flamanville training center (demo)\",\n      \"completedOn\": \"2026-11-27\",\n      \"result\": \"Passed\"\n    }\n  },\n  \"anchor\": {\n    \"chainId\": 84532,\n    \"contract\": \"0xc623032a292C5EF565A3Ab1f8E836E5f34A41383\"\n  },\n  \"salt\": \"0x4a474ae671d192ae7f5d8a73fef8db5de38efdffc7226348e8f9b1f03de0902d\"\n}\n"
+        }
+      },
+      {
+        "key": "already-revoked",
+        "scenario": "REVOKED by the second organization (MEDICAL_UNFIT)",
+        "id": "0x441388a0d8479ba0bcf97e93d1311f618e8ef3058b7b02bf4e7e7e2f5bc12a0c",
+        "issuer": "0x390341bb024124Ac83f98E9792805662ddeC3033",
+        "signer": "0x2C39B1fd9eE7ce53176d95f0b295e78b1Da6f9e1",
+        "holder": "0x1E21C7C3Db8133aeC14dBCE5299dE54794318028",
+        "clearanceCode": "HAZ-ATEX-1",
+        "documentHash": "0x64bd12d57fd1e8abcc8525162fc9b5cab23141fdc4294890c2ec6e16ce319833",
+        "expiresAt": 1890402099,
+        "document": {
+          "fileName": "4-already-revoked-sitepass-test-worker-haz-atex-1.json",
+          "content": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/credentials/v2\"\n  ],\n  \"type\": [\n    \"VerifiableCredential\",\n    \"SitePassSafetyCredential\"\n  ],\n  \"schemaVersion\": \"sitepass.credential.v1\",\n  \"issuer\": {\n    \"id\": \"did:pkh:eip155:84532:0x390341bb024124Ac83f98E9792805662ddeC3033\",\n    \"address\": \"0x390341bb024124Ac83f98E9792805662ddeC3033\",\n    \"name\": \"Issuer B\",\n    \"domain\": \"issuer-b.example\",\n    \"signer\": \"0x2C39B1fd9eE7ce53176d95f0b295e78b1Da6f9e1\"\n  },\n  \"validFrom\": \"2026-11-27T15:41:39.000Z\",\n  \"validUntil\": \"2029-11-26T15:41:39.000Z\",\n  \"credentialSubject\": {\n    \"id\": \"did:pkh:eip155:84532:0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"address\": \"0x1E21C7C3Db8133aeC14dBCE5299dE54794318028\",\n    \"firstName\": \"Worker\",\n    \"lastName\": \"Test\",\n    \"birthDate\": \"1990-01-01\",\n    \"employer\": \"Demo Construction\",\n    \"clearance\": {\n      \"code\": \"HAZ-ATEX-1\",\n      \"label\": \"ATEX Level 1\",\n      \"category\": \"hazardous\"\n    },\n    \"training\": {\n      \"sessionReference\": \"SEED-2026-004\",\n      \"location\": \"Flamanville training center (demo)\",\n      \"completedOn\": \"2026-11-27\",\n      \"result\": \"Passed\"\n    }\n  },\n  \"anchor\": {\n    \"chainId\": 84532,\n    \"contract\": \"0xc623032a292C5EF565A3Ab1f8E836E5f34A41383\"\n  },\n  \"salt\": \"0xb5137276c2b860629bb284dee104851d2e8b097b701f83fe877e10e90e478a59\"\n}\n"
+        }
+      }
+    ]
+  }
+}

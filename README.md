@@ -112,6 +112,8 @@ After restarting the chain, reset MetaMask's nonce cache: *Settings → Advanced
 
 ## Deploying on Base Sepolia
 
+Step-by-step guide (French), demo wallets and sharing: **[BASE_SEPOLIA.md](./BASE_SEPOLIA.md)**.
+
 ```bash
 pnpm env:keys              # generates the deployer, the people of organizations A and B, admin C and the holder
 # fund the printed deployer address with Base Sepolia ETH (faucet)
@@ -139,6 +141,7 @@ Everything is driven by the root `.env`. See [`.env.example`](./.env.example) fo
 | `VITE_ISSUER_REGISTRY_ADDRESS`, `VITE_SITE_CREDENTIAL_MANAGER_ADDRESS` | no | Override the deployed addresses |
 | `ETHERSCAN_API_KEY` | no | Basescan verification (Etherscan API v2 key) |
 | `SEED_DEMO_DATA`, `SEED_SHORT_EXPIRY_MINUTES` | no | Seeding options |
+| `SEED_TOP_UP_ETH`, `SEED_MIN_BALANCE_ETH` | no | Gas sent to each admin/trainer below the minimum (defaults 0.001 / 0.0005) |
 
 Deployment addresses are written to `packages/contracts/deployments/<network>.json` and
 `apps/web/src/config/deployments.json` (keyed by chain id). Commit them so others can reuse the deployment.
@@ -184,6 +187,7 @@ All commands run from the repository root.
 | `pnpm compile` / `pnpm export:abi` | Compile contracts / regenerate the web app's typed ABIs |
 | `pnpm typecheck` | Typecheck every package |
 | `pnpm env:init` / `pnpm env:keys` | Create `.env` / generate Base Sepolia demo wallets |
+| `pnpm wallets:sheet` | Write `BASE_SEPOLIA_WALLETS.local.md` (git-ignored): demo wallets with keys and balances |
 
 ---
 

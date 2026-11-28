@@ -13,14 +13,17 @@ import {
 import { type Address, type Hex, formatEther, isAddressEqual, parseEther, zeroAddress } from "viem";
 
 import { REPO_ROOT, type ScriptContext, env, waitTx } from "./context.ts";
-import { type DeploymentRecord, WEB_DEMO_SEED_FILE, saveWebDemoSeed } from "./deployments.ts";
+import { type DeploymentRecord, saveWebDemoSeed } from "./deployments.ts";
 
 /** Off-chain documents are personal data: written locally, git-ignored. */
 const DEMO_DIR = path.join(REPO_ROOT, "demo");
 
-/** Minimum balance a demo person should have on a public network. */
-const MIN_PERSON_BALANCE = parseEther("0.0005");
-const PERSON_TOP_UP = parseEther("0.001");
+/**
+ * Gas given to each demo person on a public network: anyone below
+ * SEED_MIN_BALANCE_ETH receives SEED_TOP_UP_ETH from the deployer.
+ */
+const MIN_PERSON_BALANCE = parseEther(env("SEED_MIN_BALANCE_ETH") ?? "0.0005");
+const PERSON_TOP_UP = parseEther(env("SEED_TOP_UP_ETH") ?? "0.001");
 
 interface SeedCredentialPlan {
   key: string;
@@ -218,7 +221,7 @@ export async function seedDemoCredentials(ctx: ScriptContext, deployment: Deploy
   console.log(`  ✔ Demo documents and summary written to ${path.relative(REPO_ROOT, outDir)}/`);
 
   // Demo mode of the web app: personas, scenarios and sample certificates.
-  saveWebDemoSeed(ctx.chainId, {
+  const webSeedFile = saveWebDemoSeed(ctx.networkName, ctx.chainId, {
     network: ctx.networkName,
     chainId: ctx.chainId,
     seededAt: new Date().toISOString(),
@@ -229,7 +232,7 @@ export async function seedDemoCredentials(ctx: ScriptContext, deployment: Deploy
       document: documents[credential.key],
     })),
   });
-  console.log(`  ✔ Demo fixtures written to ${path.relative(REPO_ROOT, WEB_DEMO_SEED_FILE)}`);
+  console.log(`  ✔ Demo fixtures written to ${path.relative(REPO_ROOT, webSeedFile)}`);
   return seeded;
 }
 
